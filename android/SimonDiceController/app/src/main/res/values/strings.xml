@@ -1,0 +1,45 @@
+<resources>
+    <string name="app_name">Simon Dice Control</string>
+
+    <string name="conectar">Conectar al Arduino</string>
+    <string name="iniciar">Iniciar partida</string>
+    <string name="reiniciar">Reiniciar</string>
+    <string name="nivel_menos">  -  Nivel</string>
+    <string name="nivel_mas">Nivel  +  </string>
+    <string name="nivel_inicial">Nivel: 1</string>
+    <string name="nivel">Nivel: %1$d</string>
+
+    <string name="estado_sin_conexion">Sin conexion</string>
+    <string name="estado_conectando">Conectando...</string>
+    <string name="estado_conectado">Conectado</string>
+    <string name="estado_autenticado">Autenticado (conexion segura)</string>
+    <string name="estado_auth_error">Error de autenticacion</string>
+    <string name="estado_error">Error de conexion</string>
+    <string name="estado_desconectado">Desconectado</string>
+    <string name="estado_jugando">Jugando</string>
+
+    <string name="sin_bluetooth">Este dispositivo no tiene Bluetooth</string>
+    <string name="pide_permiso">Concede el permiso de Bluetooth</string>
+    <string name="no_conectado">Primero conectate al Arduino</string>
+    <string name="selecciona_bluetooth">Selecciona el modulo Bluetooth</string>
+    <string name="sin_emparejados">No hay dispositivos emparejados. Empareja el HC-05/HC-06 primero.</string>
+
+    <!-- Sensor en vivo -->
+    <string name="sensor">Sensor: %1$s</string>
+    <string name="sensor_sin_lectura">Sensor: --</string>
+
+    <!-- Autenticacion (login / registro) -->
+    <string name="login_usuario">Usuario</string>
+    <string name="login_password">Contrasena</string>
+    <string name="login_entrar">Iniciar sesion</string>
+    <string name="login_registrar">Registrarse</string>
+    <string name="login_campos_vacios">Completa usuario y contrasena</string>
+    <string name="login_incorrecto">Usuario o contrasena incorrectos</string>
+    <string name="registro_ok">Usuario registrado</string>
+    <string name="registro_existe">Ese usuario ya existe</string>
+
+    <!-- Historial de partidas -->
+    <string name="historial_titulo">Historial de partidas</string>
+    <string name="historial_vacio">Todavia no hay partidas guardadas</string>
+    <string name="partida_guardada">Partida guardada - Nivel alcanzado: %1$d</string>
+</resources>

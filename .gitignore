@@ -1,0 +1,17 @@
+# Android / Gradle
+.gradle/
+build/
+/local.properties
+local.properties
+*.iml
+.idea/
+captures/
+.externalNativeBuild/
+.cxx/
+
+# Sistema / editor
+.DS_Store
+Thumbs.db
+
+# Extracciones temporales de PDF
+*.pdf.txt
