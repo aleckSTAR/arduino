@@ -32,7 +32,7 @@ class BluetoothManager {
 
     // Callbacks (se ejecutan siempre en el hilo principal)
     var onConectado: (() -> Unit)? = null
-    var onErrorConexion: (() -> Unit)? = null
+    var onErrorConexion: ((String) -> Unit)? = null
     var onMensajeRecibido: ((String) -> Unit)? = null
     var onDesconectado: (() -> Unit)? = null
 
@@ -43,8 +43,8 @@ class BluetoothManager {
             try {
                 val dispositivo = adaptador.getRemoteDevice(direccionMac)
                 adaptador.cancelDiscovery()
-                val s = dispositivo.createRfcommSocketToServiceRecord(SPP_UUID)
-                s.connect()
+
+                val s = abrirSocketConFallback(dispositivo)
                 socket = s
                 salida = s.outputStream
                 entrada = s.inputStream
@@ -52,10 +52,40 @@ class BluetoothManager {
                 iniciarEscucha()
             } catch (e: Exception) {
                 cerrar()
-                handler.post { onErrorConexion?.invoke() }
+                val detalle = e.message ?: "No se pudo conectar"
+                handler.post { onErrorConexion?.invoke(detalle) }
             }
         }
         hiloConexion?.start()
+    }
+
+    @SuppressLint("MissingPermission")
+    private fun abrirSocketConFallback(dispositivo: android.bluetooth.BluetoothDevice): BluetoothSocket {
+        // 1. Intento estandar SPP
+        var s1: BluetoothSocket? = null
+        try {
+            s1 = dispositivo.createRfcommSocketToServiceRecord(SPP_UUID)
+            s1.connect()
+            return s1
+        } catch (_: Exception) {
+            try { s1?.close() } catch (_: Exception) {}
+        }
+
+        // 2. Intento inseguro (algunos HC-05/HC-06 clones lo requieren)
+        var s2: BluetoothSocket? = null
+        try {
+            s2 = dispositivo.createInsecureRfcommSocketToServiceRecord(SPP_UUID)
+            s2.connect()
+            return s2
+        } catch (_: Exception) {
+            try { s2?.close() } catch (_: Exception) {}
+        }
+
+        // 3. Fallback clasico por canal RFCOMM 1
+        val metodo = dispositivo.javaClass.getMethod("createRfcommSocket", Int::class.javaPrimitiveType)
+        val s3 = metodo.invoke(dispositivo, 1) as BluetoothSocket
+        s3.connect()
+        return s3
     }
 
     fun enviar(comando: String) {

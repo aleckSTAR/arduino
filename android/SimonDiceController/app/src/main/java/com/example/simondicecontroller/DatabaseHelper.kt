@@ -22,7 +22,7 @@ class DatabaseHelper(context: Context) :
 
     companion object {
         private const val NOMBRE_BD = "simon_dice.db"
-        private const val VERSION_BD = 1
+        private const val VERSION_BD = 2
     }
 
     override fun onCreate(db: SQLiteDatabase) {
@@ -37,15 +37,22 @@ class DatabaseHelper(context: Context) :
             "CREATE TABLE partidas (" +
                 "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
                 "usuario TEXT NOT NULL, " +
+                "jugador TEXT NOT NULL DEFAULT '', " +
                 "nivel INTEGER NOT NULL, " +
+                "rondas INTEGER NOT NULL DEFAULT 0, " +
+                "puntos INTEGER NOT NULL DEFAULT 0, " +
+                "dificultad TEXT NOT NULL DEFAULT 'Normal', " +
                 "fecha TEXT NOT NULL)"
         )
     }
 
     override fun onUpgrade(db: SQLiteDatabase, oldVersion: Int, newVersion: Int) {
-        db.execSQL("DROP TABLE IF EXISTS partidas")
-        db.execSQL("DROP TABLE IF EXISTS usuarios")
-        onCreate(db)
+        if (oldVersion < 2) {
+            db.execSQL("ALTER TABLE partidas ADD COLUMN jugador TEXT NOT NULL DEFAULT ''")
+            db.execSQL("ALTER TABLE partidas ADD COLUMN rondas INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE partidas ADD COLUMN puntos INTEGER NOT NULL DEFAULT 0")
+            db.execSQL("ALTER TABLE partidas ADD COLUMN dificultad TEXT NOT NULL DEFAULT 'Normal'")
+        }
     }
 
     // -------- Autenticacion --------
@@ -84,10 +91,21 @@ class DatabaseHelper(context: Context) :
 
     // -------- Gestion de datos --------
 
-    fun guardarPartida(usuario: String, nivel: Int) {
+    fun guardarPartida(
+        usuario: String,
+        nivel: Int,
+        rondas: Int = 0,
+        puntos: Int = 0,
+        dificultad: String = "Normal",
+        jugador: String = usuario
+    ) {
         val valores = ContentValues().apply {
             put("usuario", usuario)
+            put("jugador", jugador)
             put("nivel", nivel)
+            put("rondas", rondas)
+            put("puntos", puntos)
+            put("dificultad", dificultad)
             put("fecha", SimpleDateFormat("yyyy-MM-dd HH:mm", Locale.getDefault()).format(Date()))
         }
         writableDatabase.insert("partidas", null, valores)
@@ -96,13 +114,18 @@ class DatabaseHelper(context: Context) :
     fun obtenerPartidas(usuario: String): List<String> {
         val lista = mutableListOf<String>()
         readableDatabase.query(
-            "partidas", arrayOf("nivel", "fecha"),
+            "partidas",
+            arrayOf("jugador", "nivel", "rondas", "puntos", "dificultad", "fecha"),
             "usuario = ?", arrayOf(usuario), null, null, "id DESC"
         ).use { cursor ->
             while (cursor.moveToNext()) {
-                val nivel = cursor.getInt(0)
-                val fecha = cursor.getString(1)
-                lista.add("Nivel $nivel  -  $fecha")
+                val jugador = cursor.getString(0).ifBlank { usuario }
+                val nivel = cursor.getInt(1)
+                val rondas = cursor.getInt(2)
+                val puntos = cursor.getInt(3)
+                val dificultad = cursor.getString(4)
+                val fecha = cursor.getString(5)
+                lista.add("$jugador  |  $puntos pts  |  $rondas rondas (Nivel $nivel, $dificultad)  -  $fecha")
             }
         }
         return lista

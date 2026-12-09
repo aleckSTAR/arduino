@@ -41,5 +41,36 @@
     <!-- Historial de partidas -->
     <string name="historial_titulo">Historial de partidas</string>
     <string name="historial_vacio">Todavia no hay partidas guardadas</string>
-    <string name="partida_guardada">Partida guardada - Nivel alcanzado: %1$d</string>
+    <string name="partida_guardada">%1$s: %2$d pts (%3$d rondas)</string>
+
+    <!-- Dificultad, puntos, rondas y 2 jugadores -->
+    <string name="dificultad_titulo">Dificultad</string>
+    <string name="dificultad_normal">Normal</string>
+    <string name="dificultad_dificil">Dificil</string>
+    <string name="dificultad_extremo">Extremo</string>
+
+    <string name="jugador_1">Jugador 1</string>
+    <string name="jugador_2">Jugador 2</string>
+    <string name="puntos_inicial">0 pts</string>
+    <string name="puntos_formato">%1$d pts</string>
+    <string name="rondas_inicial">0 rondas</string>
+    <string name="rondas_formato">%1$d rondas</string>
+    <string name="turno_unico">Jugador: %1$s</string>
+    <string name="turno_activo">Turno actual: %1$s</string>
+
+    <string name="agregar_jugador_2">Agregar Jugador 2</string>
+    <string name="quitar_jugador_2">Quitar Jugador 2</string>
+    <string name="dialogo_j2_titulo">Nombre del Jugador 2</string>
+    <string name="dialogo_j2_hint">Ej: Ana</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="cancelar">Cancelar</string>
+
+    <string name="estado_timeout">Tiempo agotado</string>
+    <string name="fin_turno_titulo">Fin del turno de %1$s</string>
+    <string name="fin_turno_mensaje">Puntos: %1$d\nRondas pasadas: %2$d\nNivel alcanzado: %3$d\n\nAhora juega %4$s. Presiona Iniciar partida.</string>
+    <string name="resumen_1j_titulo">Fin de la partida</string>
+    <string name="resumen_1j_mensaje">Jugador: %1$s\nPuntos: %2$d\nRondas pasadas: %3$d\nNivel alcanzado: %4$d</string>
+    <string name="resumen_2j_titulo">Resultado 2 Jugadores</string>
+    <string name="ganador_texto">Ganador: %1$s</string>
+    <string name="empate_texto">Empate</string>
 </resources>

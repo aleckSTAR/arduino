@@ -21,6 +21,7 @@ Antes de aceptar cualquier comando, el Arduino exige autenticacion:
 | `+`      | Subir un nivel |
 | `-`      | Bajar un nivel |
 | `L7`     | Fijar nivel N (letra L + numero) |
+| `D1` / `D2` / `D3` | Fijar dificultad: `1` Normal, `2` Dificil, `3` Extremo |
 
 ## El Arduino responde
 | Mensaje        | Significado |
@@ -31,6 +32,9 @@ Antes de aceptar cualquier comando, el Arduino exige autenticacion:
 | `START`        | Partida iniciada |
 | `RESET`        | Juego reiniciado |
 | `NIVEL:7`      | Nivel actual |
+| `DIFICULTAD:2` | Confirmacion de dificultad activa (`1`, `2` o `3`) |
+| `RONDA_OK:3`   | El jugador supero la ronda/nivel 3 (suma ronda y puntos en la app) |
+| `TIMEOUT`      | Se agoto el tiempo limite para responder (en Dificil o Extremo) |
 | `SENSOR:512`   | Lectura del sensor (enviada cada 1000 ms) |
 | `PERDISTE:4`   | El jugador perdio en ese nivel (para guardar la partida) |
 
